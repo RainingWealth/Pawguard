@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pawguard &mdash; Premium Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo"><span class="logo-paw">🐾</span> Pawguard</div>
+    <p class="tagline">Protecting your furry family members</p>
+  </header>
+
+  <main>
+    <div class="calculator-card">
+      <h1 class="card-title">Get Your Premium Estimate</h1>
+      <p class="card-subtitle">Fill in your pet&rsquo;s details below to see your personalised insurance estimate.</p>
+
+      <form id="calculator-form" novalidate>
+
+        <!-- Pet Type -->
+        <div class="form-group">
+          <label class="field-label">Pet Type</label>
+          <div class="pet-type-options">
+            <label class="pet-pill">
+              <input type="radio" name="petType" value="dog" />
+              <span><span class="pill-icon">🐶</span>Dog</span>
+            </label>
+            <label class="pet-pill">
+              <input type="radio" name="petType" value="cat" />
+              <span><span class="pill-icon">🐱</span>Cat</span>
+            </label>
+            <label class="pet-pill">
+              <input type="radio" name="petType" value="other" />
+              <span><span class="pill-icon">🐾</span>Other</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Breed -->
+        <div class="form-group">
+          <label class="field-label" for="breed">Breed</label>
+          <div class="select-wrapper">
+            <select id="breed" name="breed" disabled>
+              <option value="">-- Select pet type first --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Age -->
+        <div class="form-group">
+          <label class="field-label" for="age">Age (years)</label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            min="0"
+            max="25"
+            step="1"
+            placeholder="e.g. 3"
+          />
+        </div>
+
+        <button type="submit" class="calculate-btn">Calculate Premium</button>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="results hidden" aria-live="polite">
+        <p class="results-title">Your Estimated Premium</p>
+
+        <div class="premium-display">
+          <div class="premium-card monthly">
+            <span class="label">Monthly</span>
+            <span class="amount" id="monthly-amount">$0.00</span>
+          </div>
+          <div class="premium-card annual">
+            <span class="label">Annual</span>
+            <span class="amount" id="annual-amount">$0.00</span>
+            <span class="savings">1 month free on annual plan!</span>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <p class="breakdown-title">Calculation Breakdown</p>
+          <div id="breakdown-details"></div>
+        </div>
+
+        <p class="disclaimer">
+          * This is an estimate only. Final premium may vary based on health history and other factors.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Pawguard. All rights reserved.</p>
+  </footer>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
